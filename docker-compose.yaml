@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    container_name: distribution-db
+    environment:
+      POSTGRES_DB: distribution-db
+      POSTGRES_USER: distribution
+      POSTGRES_PASSWORD: distribution
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U distribution -distribution"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
