@@ -1,6 +1,6 @@
 package com.distribution.transformers;
 
-import com.distribution.dtos.CandidateDTO;
+import com.distribution.dtos.CandidateDto;
 import com.distribution.entities.Candidate;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,32 +12,25 @@ import java.util.stream.Collectors;
 @Component
 public class CandidatesTransformer {
 
-    private ModelMapper modelMapper;
+  private ModelMapper modelMapper;
 
-    @Autowired
-    public void setModelMapper(ModelMapper modelMapper) {
-        this.modelMapper = modelMapper;
-    }
+  @Autowired
+  public void setModelMapper(ModelMapper modelMapper) {
+    this.modelMapper = modelMapper;
+  }
 
-    public List<CandidateDTO> toDTO(List<Candidate> entities) {
-        return entities.stream()
-                .map(entity -> toDTO(entity))
-                .collect(Collectors.toList());
-    }
+  public List<CandidateDto> toDTO(List<Candidate> entities) {
+    return entities.stream()
+        .map(entity -> toDTO(entity))
+        .collect(Collectors.toList());
+  }
 
-    public Candidate toEntity(CandidateDTO candidateDTO) {
-        return modelMapper.map(candidateDTO, Candidate.class);
-    }
+  public Candidate toEntity(CandidateDto candidateDTO) {
+    return modelMapper.map(candidateDTO, Candidate.class);
+  }
 
-    public CandidateDTO toDTO(Candidate entity) {
-        CandidateDTO candidateDTO = modelMapper.map(entity, CandidateDTO.class);
-        if (entity.getHall() != null) {
-            candidateDTO.setHallName(entity.getHall().getName());
-            candidateDTO.setHallId(entity.getHall().getId());
-        }
-        if (entity.getCategory() != null) {
-            candidateDTO.setCategoryName(entity.getCategory().getName());
-        }
-        return candidateDTO;
-    }
+  public CandidateDto toDTO(Candidate entity) {
+    CandidateDto candidateDTO = modelMapper.map(entity, CandidateDto.class);
+    return candidateDTO;
+  }
 }

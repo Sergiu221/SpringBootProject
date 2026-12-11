@@ -1,7 +1,7 @@
 package com.distribution.services;
 
-import com.distribution.dtos.HomeDTO;
+import com.distribution.dtos.HomeDto;
 
 public interface HomeService {
-    HomeDTO getHomeView();
+    HomeDto getHomeView();
 }

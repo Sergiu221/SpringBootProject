@@ -1,15 +1,15 @@
 package com.distribution.services;
 
-import com.distribution.dtos.GradesDTO;
+import com.distribution.dtos.GradesDto;
 
 import java.util.List;
 
 public interface GradesService {
-    List<GradesDTO> getAllGrades();
+    List<GradesDto> getAllGrades();
 
-    void add(GradesDTO gradesDTO);
+    void add(GradesDto gradesDTO);
 
-    GradesDTO updateGrades(Long cnp, GradesDTO gradesDTO);
+    GradesDto updateGrades(Long cnp, GradesDto gradesDTO);
 
     void deleteGrades(Long cnp);
 }

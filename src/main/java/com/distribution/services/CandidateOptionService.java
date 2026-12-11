@@ -1,16 +1,16 @@
 package com.distribution.services;
 
-import com.distribution.dtos.CandidateOptionDTO;
+import com.distribution.dtos.CandidateOptionDto;
 import com.distribution.utils.AdmissionOption;
 
 import java.util.List;
 
 public interface CandidateOptionService {
-    List<CandidateOptionDTO> getAllCandidatesOptions();
+    List<CandidateOptionDto> getAllCandidatesOptions();
 
-    void add(CandidateOptionDTO candidateOptionDTO);
+    void add(CandidateOptionDto candidateOptionDTO);
 
-    CandidateOptionDTO updateCandidateOption(Long cnp, CandidateOptionDTO candidateOptionDTO);
+    CandidateOptionDto updateCandidateOption(Long cnp, CandidateOptionDto candidateOptionDTO);
 
     void deleteCandidateOption(Long cnp, AdmissionOption admissionOption);
 }

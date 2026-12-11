@@ -1,6 +1,6 @@
 package com.distribution.services;
 
-import com.distribution.dtos.CategoryDTO;
+import com.distribution.dtos.CategoryDto;
 import com.distribution.entities.Category;
 import com.distribution.repositories.CandidateRepository;
 import com.distribution.repositories.CategoryRepository;
@@ -56,18 +56,18 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public List<CategoryDTO> getAllCategories() {
+    public List<CategoryDto> getAllCategories() {
         return categoriesTransformer.toDTO(categoryRepository.findAll());
     }
 
     @Override
-    public void add(CategoryDTO categoryDTO) {
+    public void add(CategoryDto categoryDTO) {
         Category category = categoriesTransformer.toEntity(categoryDTO);
         categoryRepository.save(category);
     }
 
     @Override
-    public CategoryDTO updateCategory(Integer id, CategoryDTO categoryDTO) {
+    public CategoryDto updateCategory(Integer id, CategoryDto categoryDTO) {
         Category category = categoryRepository.save(categoriesTransformer.toEntity(categoryDTO));
         return categoriesTransformer.toDTO(category);
     }

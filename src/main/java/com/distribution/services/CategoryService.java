@@ -1,6 +1,6 @@
 package com.distribution.services;
 
-import com.distribution.dtos.CategoryDTO;
+import com.distribution.dtos.CategoryDto;
 import com.distribution.entities.Category;
 
 import java.util.List;
@@ -9,11 +9,11 @@ public interface CategoryService {
 
     List<Category> getAllCategoriesWithCandidates();
 
-    List<CategoryDTO> getAllCategories();
+    List<CategoryDto> getAllCategories();
 
-    void add(CategoryDTO categoryDTO);
+    void add(CategoryDto categoryDTO);
 
-    CategoryDTO updateCategory(Integer id, CategoryDTO categoryDTO);
+    CategoryDto updateCategory(Integer id, CategoryDto categoryDTO);
 
     void deleteCategory(Integer cnp);
 }

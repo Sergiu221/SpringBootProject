@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.distribution.dtos.HallDTO;
+import com.distribution.dtos.HallDto;
 
 @CrossOrigin
 @RestController
@@ -28,22 +28,22 @@ public class HallsController {
     private HallsServiceImpl hallsServiceImpl;
 
     @GetMapping("/halls")
-    public List<HallDTO> getAllHalls() {
+    public List<HallDto> getAllHalls() {
         return hallsServiceImpl.getAllHalls();
     }
 
     @PostMapping("/halls")
-    public void createHall(@Validated @RequestBody HallDTO hallDTO) {
+    public void createHall(@Validated @RequestBody HallDto hallDTO) {
         hallsServiceImpl.createHall(hallDTO);
     }
 
     @GetMapping("/halls/{id}")
-    public HallDTO getHallById(@PathVariable(value = "id") Integer id) {
+    public HallDto getHallById(@PathVariable(value = "id") Integer id) {
         return hallsServiceImpl.getHallById(id);
     }
 
     @PutMapping("/halls/{id}")
-    public HallDTO updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDTO hallDTO) {
+    public HallDto updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDto hallDTO) {
         return hallsServiceImpl.updateHall(id, hallDTO);
     }
 

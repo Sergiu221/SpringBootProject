@@ -5,54 +5,60 @@ import java.util.List;
 import com.distribution.entities.Supervisor;
 import com.distribution.exceptions.ResourceNotConsistentData;
 import com.distribution.exceptions.ResourceNotFoundException;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.distribution.dtos.SupervisorDTO;
+import com.distribution.dtos.SupervisorDto;
 import com.distribution.repositories.SupervisorRepository;
-import com.distribution.transformers.SupervisorsTransformer;
 
 @Service
 public class SupervisorServiceImpl implements SupervisorService {
 
-    @Autowired
-    private SupervisorRepository supervisorRepository;
+  @Autowired
+  private SupervisorRepository supervisorRepository;
 
-    @Autowired
-    private SupervisorsTransformer supervisorsTransformer;
+  @Autowired
+  private ModelMapper modelMapper;
 
-    @Override
-    public List<SupervisorDTO> getAllSupervisors() {
-        return supervisorsTransformer.toDTO(supervisorRepository.findAll());
-    }
+  @Override
+  public List<SupervisorDto> getAllSupervisors() {
+    return supervisorRepository.findAll().stream()
+        .map(s -> modelMapper.map(s, SupervisorDto.class))
+        .toList();
+  }
 
-    @Override
-    public void createSupervisor(SupervisorDTO supervisorDTO) {
-        supervisorRepository.save(supervisorsTransformer.toEntity(supervisorDTO));
-    }
+  @Override
+  public void createSupervisor(SupervisorDto supervisorDTO) {
+    supervisorRepository.save(modelMapper.map(supervisorDTO, Supervisor.class));
+  }
 
-    @Override
-    public SupervisorDTO getSupervisorById(Integer id) {
-        return supervisorsTransformer.toDTO(supervisorRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id)));
-    }
-
-    @Override
-    public SupervisorDTO updateSupervisor(Integer id, SupervisorDTO supervisorDTO) {
-        if (id != supervisorDTO.getId()) {
-            throw new ResourceNotConsistentData("Supervisor", "id", id, supervisorDTO.getId());
-        }
+  @Override
+  public SupervisorDto getSupervisorById(Integer id) {
+    return modelMapper.map(
         supervisorRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id));
+            .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id)),
+        SupervisorDto.class);
+  }
 
-        return supervisorsTransformer.toDTO(supervisorRepository.save(supervisorsTransformer.toEntity(supervisorDTO)));
+  @Override
+  public SupervisorDto updateSupervisor(Integer id, SupervisorDto supervisorDTO) {
+    if (id != supervisorDTO.id()) {
+      throw new ResourceNotConsistentData("Supervisor", "id", id, supervisorDTO.id());
     }
+    supervisorRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id));
 
-    @Override
-    public void deleteSupervisor(Integer id) {
-        Supervisor entity = supervisorRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id));
+    return modelMapper.map(
+        supervisorRepository.save(modelMapper.map(supervisorDTO, Supervisor.class)),
+        SupervisorDto.class);
+  }
 
-        supervisorRepository.delete(entity);
-    }
+  @Override
+  public void deleteSupervisor(Integer id) {
+    Supervisor entity = supervisorRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException("Supervisor", "id", id));
+
+    supervisorRepository.delete(entity);
+  }
 }

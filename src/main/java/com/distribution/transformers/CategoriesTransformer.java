@@ -1,6 +1,6 @@
 package com.distribution.transformers;
 
-import com.distribution.dtos.CategoryDTO;
+import com.distribution.dtos.CategoryDto;
 import com.distribution.entities.Category;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,34 +12,31 @@ import java.util.stream.Collectors;
 @Component
 public class CategoriesTransformer {
 
-    private ModelMapper modelMapper;
-    private CandidatesTransformer candidatesTransformer;
+  private ModelMapper modelMapper;
+  private CandidatesTransformer candidatesTransformer;
 
-    @Autowired
-    public void setModelMapper(ModelMapper modelMapper) {
-        this.modelMapper = modelMapper;
-    }
+  @Autowired
+  public void setModelMapper(ModelMapper modelMapper) {
+    this.modelMapper = modelMapper;
+  }
 
-    @Autowired
-    public void setCandidatesTransformer(CandidatesTransformer candidatesTransformer) {
-        this.candidatesTransformer = candidatesTransformer;
-    }
+  @Autowired
+  public void setCandidatesTransformer(CandidatesTransformer candidatesTransformer) {
+    this.candidatesTransformer = candidatesTransformer;
+  }
 
-    public List<CategoryDTO> toDTO(List<Category> entities) {
-        return entities.stream()
-                .map(entity -> toDTO(entity))
-                .collect(Collectors.toList());
-    }
+  public List<CategoryDto> toDTO(List<Category> entities) {
+    return entities.stream()
+        .map(entity -> toDTO(entity))
+        .collect(Collectors.toList());
+  }
 
-    public Category toEntity(CategoryDTO categoryDTO) {
-        return modelMapper.map(categoryDTO, Category.class);
-    }
+  public Category toEntity(CategoryDto categoryDTO) {
+    return modelMapper.map(categoryDTO, Category.class);
+  }
 
-    public CategoryDTO toDTO(Category entity) {
-        CategoryDTO categoryDTO = modelMapper.map(entity, CategoryDTO.class);
-        if (entity.getCandidateEntities() != null) {
-            categoryDTO.setCandidateDTOS(candidatesTransformer.toDTO(entity.getCandidateEntities()));
-        }
-        return categoryDTO;
-    }
+  public CategoryDto toDTO(Category entity) {
+    CategoryDto categoryDTO = modelMapper.map(entity, CategoryDto.class);
+    return categoryDTO;
+  }
 }

@@ -1,6 +1,6 @@
 package com.distribution.services;
 
-import com.distribution.dtos.AdmissionResultDTO;
+import com.distribution.dtos.AdmissionResultDto;
 import com.distribution.entities.AdmissionResult;
 import com.distribution.entities.Candidate;
 import com.distribution.entities.CandidateOption;
@@ -175,9 +175,9 @@ public class AllocationServiceImpl implements AllocationService, AllocationRule 
     }
 
     @Override
-    public AdmissionResultDTO getCandidateResult(Long cnp) {
+    public AdmissionResultDto getCandidateResult(Long cnp) {
         AdmissionResult admissionResult = admissionResultRepository.findById(cnp).get();
-        return modelMapper.map(admissionResult, AdmissionResultDTO.class);
+        return modelMapper.map(admissionResult, AdmissionResultDto.class);
     }
 
     @Override

@@ -1,6 +1,6 @@
 package com.distribution.controllers;
 
-import com.distribution.dtos.AdmissionResultDTO;
+import com.distribution.dtos.AdmissionResultDto;
 import com.distribution.exceptions.FrameworkException;
 import com.distribution.models.AllocationModel;
 import com.distribution.services.AllocationService;
@@ -20,7 +20,7 @@ public class AllocationController {
     }
 
     @GetMapping("admission/{cnp}")
-    public AdmissionResultDTO getCandidateResult(@PathVariable(name = "cnp") Long cnp) {
+    public AdmissionResultDto getCandidateResult(@PathVariable(name = "cnp") Long cnp) {
 
         return allocationService.getCandidateResult(cnp);
     }

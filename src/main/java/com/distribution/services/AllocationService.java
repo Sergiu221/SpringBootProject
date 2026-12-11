@@ -1,6 +1,6 @@
 package com.distribution.services;
 
-import com.distribution.dtos.AdmissionResultDTO;
+import com.distribution.dtos.AdmissionResultDto;
 import com.distribution.entities.AdmissionResult;
 import com.distribution.models.AllocationModel;
 
@@ -11,7 +11,7 @@ public interface AllocationService {
 
     void updateAdmissionResult(AdmissionResult admissionResult);
 
-    AdmissionResultDTO getCandidateResult(Long cnp);
+    AdmissionResultDto getCandidateResult(Long cnp);
 
     AllocationModel getAllocationDetails();
 }

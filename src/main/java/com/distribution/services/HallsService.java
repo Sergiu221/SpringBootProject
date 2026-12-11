@@ -1,18 +1,18 @@
 package com.distribution.services;
 
-import com.distribution.dtos.HallDTO;
+import com.distribution.dtos.HallDto;
 import com.distribution.entities.Hall;
 
 import java.util.List;
 
 public interface HallsService {
-    List<HallDTO> getAllHalls();
+    List<HallDto> getAllHalls();
 
-    void createHall(HallDTO hallDTO);
+    void createHall(HallDto hallDTO);
 
-    HallDTO getHallById(Integer id);
+    HallDto getHallById(Integer id);
 
-    HallDTO updateHall(Integer id, HallDTO hallDTO);
+    HallDto updateHall(Integer id, HallDto hallDTO);
 
     void deleteHall(Integer id);
 

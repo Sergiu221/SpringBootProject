@@ -1,7 +1,7 @@
 package com.distribution.services;
 
-import com.distribution.dtos.ReportCandidatesDTO;
-import com.distribution.dtos.ReportHallsDTO;
+import com.distribution.dtos.ReportCandidatesDto;
+import com.distribution.dtos.ReportHallsDto;
 import com.distribution.utils.ListAllocationType;
 
 import java.io.File;
@@ -18,7 +18,7 @@ public interface ReportService {
 
     File buildListL(ListAllocationType type) throws Exception;
 
-    File generateReportCandidates(ReportCandidatesDTO reportCandidatesDTO);
+    File generateReportCandidates(ReportCandidatesDto reportCandidatesDTO);
 
-    File generateReportHalls(ReportHallsDTO reportHallsDTO);
+    File generateReportHalls(ReportHallsDto reportHallsDTO);
 }

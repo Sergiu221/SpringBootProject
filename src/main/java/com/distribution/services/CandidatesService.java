@@ -1,17 +1,17 @@
 package com.distribution.services;
 
-import com.distribution.dtos.CandidateDTO;
+import com.distribution.dtos.CandidateDto;
 
 import java.util.List;
 
 public interface CandidatesService {
-    List<CandidateDTO> getAllCandidates();
+    List<CandidateDto> getAllCandidates();
 
-    void createCandidate(CandidateDTO candidateDTO);
+    void createCandidate(CandidateDto candidateDTO);
 
-    CandidateDTO getCandidateByCnp(Long cnp);
+    CandidateDto getCandidateByCnp(Long cnp);
 
-    CandidateDTO updateCandidate(Long cnp, CandidateDTO candidateDTO);
+    CandidateDto updateCandidate(Long cnp, CandidateDto candidateDTO);
 
     void deleteCandidate(Long cnp);
 

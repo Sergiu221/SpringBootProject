@@ -1,6 +1,6 @@
 package com.distribution.services;
 
-import com.distribution.dtos.GradesDTO;
+import com.distribution.dtos.GradesDto;
 import com.distribution.entities.AdmissionResult;
 import com.distribution.entities.Candidate;
 import com.distribution.entities.Grades;
@@ -43,12 +43,12 @@ public class GradesServiceImpl implements GradesService {
     }
 
     @Override
-    public List<GradesDTO> getAllGrades() {
+    public List<GradesDto> getAllGrades() {
         return transformer.toDTO(gradeRepository.findAll());
     }
 
     @Override
-    public void add(GradesDTO gradesDTO) {
+    public void add(GradesDto gradesDTO) {
         Grades grades = gradeRepository.saveAndFlush(transformer.toEntity(gradesDTO));
         triggerInsertIntoAdmissionResult(grades);
     }
@@ -63,7 +63,7 @@ public class GradesServiceImpl implements GradesService {
     }
 
     @Override
-    public GradesDTO updateGrades(Long cnp, GradesDTO gradesDTO) {
+    public GradesDto updateGrades(Long cnp, GradesDto gradesDTO) {
         Grades grades = gradeRepository.saveAndFlush(transformer.toEntity(gradesDTO));
         triggerUpdateIntoAdmissionResult(grades);
         return transformer.toDTO(grades);
