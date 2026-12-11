@@ -1,0 +1,46 @@
+package com.distribution.controllers;
+
+import com.distribution.dtos.CandidateOptionDTO;
+import com.distribution.services.CandidateOptionService;
+import com.distribution.utils.AdmissionOption;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@CrossOrigin
+@RestController
+public class CandidateOptionsController {
+
+    private CandidateOptionService candidateOptionService;
+
+    @Autowired
+    public void setCandidateOptionService(CandidateOptionService candidateOptionService) {
+        this.candidateOptionService = candidateOptionService;
+    }
+
+    @GetMapping("/candidate_option")
+    public List<CandidateOptionDTO> getAllCandidatesOptions() {
+        return candidateOptionService.getAllCandidatesOptions();
+    }
+
+    @PostMapping("/candidate_option")
+    public ResponseEntity<?> createCandidateOption(@Validated @RequestBody CandidateOptionDTO candidateOptionDTO) {
+        candidateOptionService.add(candidateOptionDTO);
+        return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("/candidate_option/{cnp}")
+    public CandidateOptionDTO updateCandidate(@PathVariable(value = "cnp") Long cnp,
+                                              @Validated @RequestBody CandidateOptionDTO candidateOptionDTO) {
+        return candidateOptionService.updateCandidateOption(cnp, candidateOptionDTO);
+    }
+
+    @DeleteMapping("/candidate_option/{cnp}/{admissionOption}")
+    public ResponseEntity<?> deleteCandidate(@PathVariable(value = "cnp") Long cnp, @PathVariable(value = "admissionOption") AdmissionOption admissionOption) {
+        candidateOptionService.deleteCandidateOption(cnp, admissionOption);
+        return ResponseEntity.ok().build();
+    }
+}
