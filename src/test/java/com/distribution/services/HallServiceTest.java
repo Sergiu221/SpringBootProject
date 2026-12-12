@@ -17,7 +17,7 @@ import static org.mockito.Mockito.when;
 public class HallServiceTest {
 
     @InjectMocks
-    private HallsServiceImpl hallsService;
+    private HallsService hallsService;
 
     @Mock
     private HallRepository hallRepository;

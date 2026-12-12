@@ -22,7 +22,7 @@ import java.util.SortedSet;
 
 import static org.mockito.Mockito.when;
 
-public class DistributionServiceImplTest {
+public class DistributionServiceTest {
 
     @Mock
     private CandidateRepository candidateRepository;
@@ -37,16 +37,16 @@ public class DistributionServiceImplTest {
     private DistributionRepository distributionRepository;
 
     @InjectMocks
-    private CandidatesService candidatesService = new CandidatesServiceImpl();
+    private CandidatesService candidatesService = new CandidatesService();
 
     @InjectMocks
-    private CategoryService categoryService = new CategoryServiceImpl();
+    private CategoryService categoryService = new CategoryService();
 
     @InjectMocks
-    private HallsService hallsService = new HallsServiceImpl();
+    private HallsService hallsService = new HallsService();
 
     @InjectMocks
-    private DistributionServiceImpl distributionService = new DistributionServiceImpl();
+    private DistributionService distributionService = new DistributionService();
 
     @Before
     public void init() {
