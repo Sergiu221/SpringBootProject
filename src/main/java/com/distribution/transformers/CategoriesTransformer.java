@@ -1,45 +1,46 @@
 package com.distribution.transformers;
 
-import com.distribution.dtos.CategoryDTO;
+import com.distribution.dtos.CategoryDto;
 import com.distribution.entities.Category;
-import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
 public class CategoriesTransformer {
 
-    private ModelMapper modelMapper;
+    @Autowired
     private CandidatesTransformer candidatesTransformer;
 
-    @Autowired
-    public void setModelMapper(ModelMapper modelMapper) {
-        this.modelMapper = modelMapper;
-    }
-
-    @Autowired
-    public void setCandidatesTransformer(CandidatesTransformer candidatesTransformer) {
-        this.candidatesTransformer = candidatesTransformer;
-    }
-
-    public List<CategoryDTO> toDTO(List<Category> entities) {
+    public List<CategoryDto> toDTO(List<Category> entities) {
         return entities.stream()
-                .map(entity -> toDTO(entity))
+                .map(this::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public Category toEntity(CategoryDTO categoryDTO) {
-        return modelMapper.map(categoryDTO, Category.class);
+    public CategoryDto toDTO(Category entity) {
+        return new CategoryDto(
+                entity.getId(),
+                entity.getName(),
+                entity.getDiscipline(),
+                entity.getLanguage(),
+                entity.getAdmissionType(),
+                entity.getCandidateEntities() != null
+                        ? candidatesTransformer.toDTO(entity.getCandidateEntities())
+                        : Collections.emptyList()
+        );
     }
 
-    public CategoryDTO toDTO(Category entity) {
-        CategoryDTO categoryDTO = modelMapper.map(entity, CategoryDTO.class);
-        if (entity.getCandidateEntities() != null) {
-            categoryDTO.setCandidateDTOS(candidatesTransformer.toDTO(entity.getCandidateEntities()));
-        }
-        return categoryDTO;
+    public Category toEntity(CategoryDto categoryDto) {
+        Category entity = new Category();
+        entity.setId(categoryDto.id());
+        entity.setName(categoryDto.name());
+        entity.setDiscipline(categoryDto.discipline());
+        entity.setLanguage(categoryDto.language());
+        entity.setAdmissionType(categoryDto.admissionType());
+        return entity;
     }
 }

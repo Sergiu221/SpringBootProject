@@ -1,6 +1,6 @@
 package com.distribution.controllers;
 
-import com.distribution.dtos.CategoryDTO;
+import com.distribution.dtos.CategoryDto;
 import com.distribution.services.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -21,19 +21,19 @@ public class CategoriesController {
     }
 
     @GetMapping("/categories")
-    public List<CategoryDTO> getAllCategories() {
+    public List<CategoryDto> getAllCategories() {
         return categoryService.getAllCategories();
     }
 
-
     @PostMapping("/categories")
-    public ResponseEntity<?> addCategory(@Validated @RequestBody CategoryDTO categoryDTO) {
+    public ResponseEntity<?> addCategory(@Validated @RequestBody CategoryDto categoryDTO) {
         categoryService.add(categoryDTO);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("/categories/{id}")
-    public CategoryDTO updateCategory(@PathVariable(value = "id") Integer id, @Validated @RequestBody CategoryDTO categoryDTO) {
+    public CategoryDto updateCategory(@PathVariable(value = "id") Integer id,
+            @Validated @RequestBody CategoryDto categoryDTO) {
         return categoryService.updateCategory(id, categoryDTO);
     }
 

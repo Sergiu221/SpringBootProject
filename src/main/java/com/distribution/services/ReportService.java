@@ -1,12 +1,5 @@
 package com.distribution.services;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-import com.distribution.dtos.ReportCandidatesDTO;
-import com.distribution.dtos.ReportHallsDTO;
-=======
-=======
->>>>>>> Stashed changes
 import ar.com.fdvs.dj.core.DynamicJasperHelper;
 import ar.com.fdvs.dj.core.layout.ClassicLayoutManager;
 import ar.com.fdvs.dj.domain.DynamicReport;
@@ -23,10 +16,6 @@ import com.distribution.repositories.AdmissionResultRepository;
 import com.distribution.repositories.CandidateRepository;
 import com.distribution.utils.AdmissionType;
 import com.distribution.utils.FieldWidth;
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 import com.distribution.utils.ListAllocationType;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -64,20 +53,9 @@ public class ReportService {
   @Value("classpath:distribustion/candidates_without_exam.jrxml")
   private Resource candidatesWithoutExam;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    File generateReportCandidates(ReportCandidatesDTO reportCandidatesDTO);
-
-    File generateReportHalls(ReportHallsDTO reportHallsDTO);
-=======
   @Value("classpath:distribustion/candidates_from_hall.jrxml")
   private Resource candidatesFromHall;
 
-=======
-  @Value("classpath:distribustion/candidates_from_hall.jrxml")
-  private Resource candidatesFromHall;
-
->>>>>>> Stashed changes
   @Value("classpath:results/general_list_results.jrxml")
   private Resource generalListResults;
 
@@ -108,144 +86,93 @@ public class ReportService {
   public File buildGeneralListDistributedReport() {
     List<Candidate> candidates = candidateRepository
         .findAllByCategory_AdmissionTypeOrderByLastNameAscFirstNameAsc(AdmissionType.ADMITERE);
-    JRBeanCollectionDataSource jrBeanCollectionDataSource = new JRBeanCollectionDataSource(candidates);
-    return buildReportUsingTemplate(generalListDistributedTemplate, "lista_generala_distribuire.pdf",
-        jrBeanCollectionDataSource);
+    JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(candidates);
+    return buildReportUsingTemplate(generalListDistributedTemplate, "lista_generala_distribuire.pdf", dataSource);
   }
 
   public File buildCandidatesListWithoutExam() {
     List<Candidate> candidates = candidateRepository.findAllByCategory_AdmissionTypeNot(AdmissionType.ADMITERE);
-    JRBeanCollectionDataSource jrBeanCollectionDataSource = new JRBeanCollectionDataSource(candidates);
-    return buildReportUsingTemplate(candidatesWithoutExam, "lista_candidatilor_fara_examen.pdf",
-        jrBeanCollectionDataSource);
+    JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(candidates);
+    return buildReportUsingTemplate(candidatesWithoutExam, "lista_candidatilor_fara_examen.pdf", dataSource);
   }
 
   public File buildCandidatesListFromHall(Integer hallId) {
-    List<Candidate> candidates = candidateRepository.findAllByHall_IdOrderByCategoryAscLastNameAscFirstNameAsc(hallId);
-    JRBeanCollectionDataSource jrBeanCollectionDataSource = new JRBeanCollectionDataSource(candidates);
+    List<Candidate> candidates = candidateRepository
+        .findAllByHall_IdOrderByCategoryAscLastNameAscFirstNameAsc(hallId);
+    JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(candidates);
     String fileName = "lista_candidatilor_din_sala_" + candidates.get(0).getHall().getName() + ".pdf";
-    return buildReportUsingTemplate(candidatesFromHall, fileName, jrBeanCollectionDataSource);
+    return buildReportUsingTemplate(candidatesFromHall, fileName, dataSource);
   }
 
   public File buildGeneralListWithGradesReport() {
     List<AdmissionResult> admissionResults = admissionResultRepository.findAll();
-    JRBeanCollectionDataSource jrBeanCollectionDataSource = new JRBeanCollectionDataSource(
-        new TreeSet(admissionResults));
-    return buildReportUsingTemplate(generalListResults, "lista_generala_rezultate.pdf", jrBeanCollectionDataSource);
+    JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(new TreeSet<>(admissionResults));
+    return buildReportUsingTemplate(generalListResults, "lista_generala_rezultate.pdf", dataSource);
   }
 
   public File buildListL(ListAllocationType type) throws Exception {
-    List<AdmissionResult> admissionResultEntities = admissionResultRepository.findAllByListName(type);
-    JRBeanCollectionDataSource jrBeanCollectionDataSource = new JRBeanCollectionDataSource(
-        new TreeSet(admissionResultEntities));
+    List<AdmissionResult> results = admissionResultRepository.findAllByListName(type);
+    JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(new TreeSet<>(results));
+    Resource template = switch (type) {
+      case L1 -> listL1;
+      case L2 -> listL2;
+      case L3 -> listL3;
+      case L4 -> listL4;
+      case L5 -> listL5;
+      case L6 -> listL6;
+      case L7 -> listL7;
+      case L8 -> listL8;
+    };
+    return buildReportUsingTemplate(template, "lista_" + type + ".pdf", dataSource);
+  }
 
-    switch (type) {
-      case L1:
-        return buildReportUsingTemplate(listL1, "lista_+" + type + ".pdf", jrBeanCollectionDataSource);
-      case L2:
-        return buildReportUsingTemplate(listL2, "lista_+" + type + ".pdf", jrBeanCollectionDataSource);
-      case L3:
-        return buildReportUsingTemplate(listL3, "lista_+" + type + ".pdf", jrBeanCollectionDataSource);
-      case L4:
-        return buildReportUsingTemplate(listL4, "lista_+" + type + ".pdf", jrBeanCollectionDataSource);
-      case L5:
-        return buildReportUsingTemplate(listL5, "lista_+" + type + ".pdf", jrBeanCollectionDataSource);
-      case L6:
-        return buildReportUsingTemplate(listL6, "lista_+" + type + ".pdf", jrBeanCollectionDataSource);
-      case L7:
-        return buildReportUsingTemplate(listL7, "lista_+" + type + ".pdf", jrBeanCollectionDataSource);
-      case L8:
-        return buildReportUsingTemplate(listL8, "lista_+" + type + ".pdf", jrBeanCollectionDataSource);
+  public File generateReportCandidates(ReportCandidatesDto reportCandidatesDto) {
+    try {
+      JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(reportCandidatesDto.sourceList());
+      return buildReport(reportCandidatesDto.columnsReport(), dataSource, CANDIDATES_TITLE, CANDIDATES_PDF);
+    } catch (Exception e) {
+      LOGGER.error("Report fail!", e);
+      return null;
     }
-    throw new Exception();
+  }
+
+  public File generateReportHalls(ReportHallsDto reportHallsDto) {
+    try {
+      JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(reportHallsDto.sourceList());
+      return buildReport(reportHallsDto.columnsReport(), dataSource, HALLS_TITLE, HALLS_PDF);
+    } catch (Exception e) {
+      LOGGER.error("Report fail!", e);
+      return null;
+    }
   }
 
   private File buildReportUsingTemplate(Resource template, String filename,
-      JRBeanCollectionDataSource jrBeanCollectionDataSource) {
-
+      JRBeanCollectionDataSource dataSource) {
     try {
-      byte[] bytes;
-
-      InputStream inputStream;
-
-      inputStream = template.getInputStream();
-
+      InputStream inputStream = template.getInputStream();
       JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
-
       Map<String, Object> parameters = new HashMap<>();
-
       parameters.put("createdBy", "Volocaru Sergiu Adrian");
-
-      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters,
-          jrBeanCollectionDataSource);
-
-      bytes = JasperExportManager.exportReportToPdf(jasperPrint);
-
-      System.out.println("Done");
-
+      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, dataSource);
+      byte[] bytes = JasperExportManager.exportReportToPdf(jasperPrint);
       LOGGER.info("Report successfully generated");
-
       FileOutputStream out = new FileOutputStream(filename);
       out.write(bytes);
       out.close();
       return new File(filename);
-
-    } catch (IOException ex) {
-
-      ex.printStackTrace();
-      return null;
-
     } catch (Exception e) {
-      e.printStackTrace();
+      LOGGER.error("Report generation failed", e);
       return null;
     }
   }
 
-  public File generateReportCandidates(ReportCandidatesDto reportCandidatesDTO) {
-    try {
-
-      JRBeanCollectionDataSource jrBeanCollectionDataSource = new JRBeanCollectionDataSource(
-          reportCandidatesDTO.sourceList());
-      return buildReport(reportCandidatesDTO.columnsReport(), jrBeanCollectionDataSource, CANDIDATES_TITLE,
-          CANDIDATES_PDF);
-
-    } catch (Exception e) {
-      e.printStackTrace();
-      LOGGER.error("Report fail!", e);
-      return null;
-    }
-
-  }
-
-  public File generateReportHalls(ReportHallsDto reportHallsDTO) {
-    try {
-
-      JRBeanCollectionDataSource jrBeanCollectionDataSource = new JRBeanCollectionDataSource(
-          reportHallsDTO.sourceList());
-      return buildReport(reportHallsDTO.columnsReport(), jrBeanCollectionDataSource, HALLS_TITLE, HALLS_PDF);
-
-    } catch (Exception e) {
-      e.printStackTrace();
-      LOGGER.error("Report fail!", e);
-      return null;
-    }
-
-  }
-
-  private File buildReport(List<ColumnReport> columnsReport, JRBeanCollectionDataSource jrBeanCollectionDataSource,
+  private File buildReport(List<ColumnReport> columnsReport, JRBeanCollectionDataSource dataSource,
       String title, String pdfName) throws JRException, IOException, ClassNotFoundException {
     DynamicReport dr = createJasperDesign(columnsReport, title);
     Map<String, Object> parameters = new HashMap<>();
-
     parameters.put("createdBy", "Volocaru Sergiu Adrian");
-
-    JasperPrint jasperPrint = DynamicJasperHelper.generateJasperPrint(dr, new ClassicLayoutManager(),
-        jrBeanCollectionDataSource);
-
-    System.out.println("Done");
-
+    JasperPrint jasperPrint = DynamicJasperHelper.generateJasperPrint(dr, new ClassicLayoutManager(), dataSource);
     LOGGER.info("Report successfully generated");
-
     FileOutputStream out = new FileOutputStream(pdfName);
     out.write(JasperExportManager.exportReportToPdf(jasperPrint));
     out.close();
@@ -254,10 +181,8 @@ public class ReportService {
 
   private DynamicReport createJasperDesign(List<ColumnReport> columnReports, String title)
       throws ClassNotFoundException {
-
     Style styleValue = new Style();
     styleValue.setPattern("##.00");
-
     FastReportBuilder drb = new FastReportBuilder();
     for (ColumnReport column : columnReports) {
       if (column.isReport()) {
@@ -270,7 +195,6 @@ public class ReportService {
         }
       }
     }
-
     for (int i = 0; i < drb.getColumns().size(); i++) {
       if (drb.getColumn(i).getStyle() == null) {
         drb.getColumn(i).setStyle(new Style());
@@ -279,13 +203,9 @@ public class ReportService {
       drb.getColumn(i).getStyle().setBorder(Border.THIN());
     }
     drb.setUseFullPageWidth(true);
-    drb.setSubtitle("Acest raport a fost generat la data de" + new Date());
+    drb.setSubtitle("Acest raport a fost generat la data de " + new Date());
     DynamicReport dr = drb.build();
     dr.setTitle(title);
     return dr;
   }
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 }

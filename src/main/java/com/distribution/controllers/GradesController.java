@@ -1,6 +1,6 @@
 package com.distribution.controllers;
 
-import com.distribution.dtos.GradesDTO;
+import com.distribution.dtos.GradesDto;
 import com.distribution.services.GradesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -21,18 +21,19 @@ public class GradesController {
     }
 
     @GetMapping("/grades")
-    public List<GradesDTO> getAllGrades() {
+    public List<GradesDto> getAllGrades() {
         return gradesService.getAllGrades();
     }
 
     @PostMapping("/grades")
-    public ResponseEntity<?> addGrade(@Validated @RequestBody GradesDTO gradesDTO) {
+    public ResponseEntity<?> addGrade(@Validated @RequestBody GradesDto gradesDTO) {
         gradesService.add(gradesDTO);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("/grades/{cnp}")
-    public GradesDTO updateGrade(@PathVariable(value = "cnp") Long cnp, @Validated @RequestBody GradesDTO gradesDTO) {
+    public GradesDto updateGrade(@PathVariable(value = "cnp") Long cnp,
+            @Validated @RequestBody GradesDto gradesDTO) {
         return gradesService.updateGrades(cnp, gradesDTO);
     }
 

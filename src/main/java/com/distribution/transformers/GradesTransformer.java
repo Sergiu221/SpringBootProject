@@ -1,10 +1,7 @@
 package com.distribution.transformers;
 
-import com.distribution.dtos.CandidateDTO;
-import com.distribution.dtos.GradesDTO;
-import com.distribution.entities.Candidate;
+import com.distribution.dtos.GradesDto;
 import com.distribution.entities.Grades;
-import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -14,32 +11,33 @@ import java.util.stream.Collectors;
 @Component
 public class GradesTransformer {
 
-    private ModelMapper modelMapper;
-
     @Autowired
-    public void setModelMapper(ModelMapper modelMapper) {
-        this.modelMapper = modelMapper;
-    }
+    private CandidatesTransformer candidatesTransformer;
 
-    public List<GradesDTO> toDTO(List<Grades> entities) {
+    public List<GradesDto> toDTO(List<Grades> entities) {
         return entities.stream()
-                .map(entity -> toDTO(entity))
+                .map(this::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public GradesDTO toDTO(Grades entity) {
-        GradesDTO gradesDTO = modelMapper.map(entity, GradesDTO.class);
-        if (entity.getCandidate() != null) {
-            gradesDTO.setCandidateDTO(modelMapper.map(entity.getCandidate(), CandidateDTO.class));
-        }
-        return gradesDTO;
+    public GradesDto toDTO(Grades entity) {
+        return new GradesDto(
+                entity.getCnp(),
+                entity.getCandidate() != null ? candidatesTransformer.toDTO(entity.getCandidate()) : null,
+                entity.getFirstGrade(),
+                entity.getNameProfessorOne(),
+                entity.getSecondGrade(),
+                entity.getNameProfessorTwo()
+        );
     }
 
-    public Grades toEntity(GradesDTO gradesDTO) {
-        Grades grades = modelMapper.map(gradesDTO, Grades.class);
-        if (gradesDTO.getCandidateDTO() != null) {
-            grades.setCandidate(modelMapper.map(gradesDTO.getCandidateDTO(), Candidate.class));
-        }
+    public Grades toEntity(GradesDto gradesDto) {
+        Grades grades = new Grades();
+        grades.setCnp(gradesDto.cnp());
+        grades.setFirstGrade(gradesDto.firstGrade());
+        grades.setNameProfessorOne(gradesDto.nameProfessorOne());
+        grades.setSecondGrade(gradesDto.secondGrade());
+        grades.setNameProfessorTwo(gradesDto.nameProfessorTwo());
         return grades;
     }
 }

@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.distribution.dtos.HallDTO;
+import com.distribution.dtos.HallDto;
 
 @CrossOrigin
 @RestController
@@ -24,50 +24,6 @@ public class HallsController {
   @Autowired
   private HallsService hallsService;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    @GetMapping("/halls")
-    public List<HallDTO> getAllHalls() {
-        return hallsServiceImpl.getAllHalls();
-    }
-
-    @PostMapping("/halls")
-    public void createHall(@Validated @RequestBody HallDTO hallDTO) {
-        hallsServiceImpl.createHall(hallDTO);
-    }
-
-    @GetMapping("/halls/{id}")
-    public HallDTO getHallById(@PathVariable(value = "id") Integer id) {
-        return hallsServiceImpl.getHallById(id);
-    }
-
-    @PutMapping("/halls/{id}")
-    public HallDTO updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDTO hallDTO) {
-        return hallsServiceImpl.updateHall(id, hallDTO);
-    }
-=======
-  @GetMapping("/halls")
-  public List<HallDto> getAllHalls() {
-    return hallsService.getAllHalls();
-  }
-
-  @PostMapping("/halls")
-  public void createHall(@Validated @RequestBody HallDto hallDTO) {
-    hallsService.createHall(hallDTO);
-  }
-
-  @GetMapping("/halls/{id}")
-  public HallDto getHallById(@PathVariable(value = "id") Integer id) {
-    return hallsService.getHallById(id);
-  }
-
-  @PutMapping("/halls/{id}")
-  public HallDto updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDto hallDTO) {
-    return hallsService.updateHall(id, hallDTO);
-  }
->>>>>>> Stashed changes
-
-=======
   @GetMapping("/halls")
   public List<HallDto> getAllHalls() {
     return hallsService.getAllHalls();
@@ -88,7 +44,6 @@ public class HallsController {
     return hallsService.updateHall(id, hallDTO);
   }
 
->>>>>>> Stashed changes
   @DeleteMapping("/halls/{id}")
   public ResponseEntity<?> deleteHall(@PathVariable(value = "id") Integer id) {
     hallsService.deleteHall(id);

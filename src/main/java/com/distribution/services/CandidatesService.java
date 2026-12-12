@@ -1,52 +1,5 @@
 package com.distribution.services;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-import com.distribution.dtos.CandidateDTO;
-
-import java.util.List;
-
-public interface CandidatesService {
-    List<CandidateDTO> getAllCandidates();
-
-    void createCandidate(CandidateDTO candidateDTO);
-
-    CandidateDTO getCandidateByCnp(Long cnp);
-
-    CandidateDTO updateCandidate(Long cnp, CandidateDTO candidateDTO);
-=======
-import com.distribution.dtos.CandidateDto;
-import com.distribution.entities.Candidate;
-import com.distribution.entities.Category;
-import com.distribution.exceptions.ResourceNotFoundException;
-import com.distribution.repositories.CandidateRepository;
-import com.distribution.repositories.CategoryRepository;
-import com.distribution.transformers.CandidatesTransformer;
-import com.distribution.utils.AdmissionType;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
-
-@Service
-public class CandidatesService {
-
-  private CandidateRepository candidateRepository;
-  private CategoryRepository categoryRepository;
-
-  @Autowired
-  public void setCandidateRepository(CandidateRepository candidateRepository) {
-    this.candidateRepository = candidateRepository;
-  }
-
-  @Autowired
->>>>>>> Stashed changes
-
-  public void setCategoryRepository(CategoryRepository categoryRepository) {
-    this.categoryRepository = categoryRepository;
-  }
-
-=======
 import com.distribution.dtos.CandidateDto;
 import com.distribution.entities.Candidate;
 import com.distribution.entities.Category;
@@ -77,7 +30,6 @@ public class CandidatesService {
     this.categoryRepository = categoryRepository;
   }
 
->>>>>>> Stashed changes
   @Autowired
   CandidatesTransformer transformer;
 

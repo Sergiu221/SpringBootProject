@@ -1,6 +1,6 @@
 package com.distribution.controllers;
 
-import com.distribution.dtos.HomeDTO;
+import com.distribution.dtos.HomeDto;
 import com.distribution.services.HomeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -15,7 +15,7 @@ public class HomeController {
     private HomeService homeService;
 
     @GetMapping("/home")
-    public HomeDTO getHomeView() {
+    public HomeDto getHomeView() {
         return homeService.getHomeView();
     }
 }

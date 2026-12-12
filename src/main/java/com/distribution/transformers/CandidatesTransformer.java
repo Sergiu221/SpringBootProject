@@ -1,9 +1,7 @@
 package com.distribution.transformers;
 
-import com.distribution.dtos.CandidateDTO;
+import com.distribution.dtos.CandidateDto;
 import com.distribution.entities.Candidate;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -12,32 +10,36 @@ import java.util.stream.Collectors;
 @Component
 public class CandidatesTransformer {
 
-    private ModelMapper modelMapper;
-
-    @Autowired
-    public void setModelMapper(ModelMapper modelMapper) {
-        this.modelMapper = modelMapper;
-    }
-
-    public List<CandidateDTO> toDTO(List<Candidate> entities) {
+    public List<CandidateDto> toDTO(List<Candidate> entities) {
         return entities.stream()
-                .map(entity -> toDTO(entity))
+                .map(this::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public Candidate toEntity(CandidateDTO candidateDTO) {
-        return modelMapper.map(candidateDTO, Candidate.class);
+    public CandidateDto toDTO(Candidate entity) {
+        return new CandidateDto(
+                entity.getCnp(),
+                entity.getFirstName(),
+                entity.getLastName(),
+                entity.getCategory() != null ? entity.getCategory().getName() : null,
+                entity.getHighSchool(),
+                entity.getBacGrade(),
+                entity.getBacBestGrade(),
+                entity.getHall() != null ? entity.getHall().getName() : null,
+                entity.getHall() != null ? entity.getHall().getId() : null,
+                entity.getStatusExam()
+        );
     }
 
-    public CandidateDTO toDTO(Candidate entity) {
-        CandidateDTO candidateDTO = modelMapper.map(entity, CandidateDTO.class);
-        if (entity.getHall() != null) {
-            candidateDTO.setHallName(entity.getHall().getName());
-            candidateDTO.setHallId(entity.getHall().getId());
-        }
-        if (entity.getCategory() != null) {
-            candidateDTO.setCategoryName(entity.getCategory().getName());
-        }
-        return candidateDTO;
+    public Candidate toEntity(CandidateDto candidateDto) {
+        Candidate entity = new Candidate();
+        entity.setCnp(candidateDto.cnp());
+        entity.setFirstName(candidateDto.firstName());
+        entity.setLastName(candidateDto.lastName());
+        entity.setHighSchool(candidateDto.highSchool());
+        entity.setBacGrade(candidateDto.bacGrade());
+        entity.setBacBestGrade(candidateDto.bacBestGrade());
+        entity.setStatusExam(candidateDto.statusExam());
+        return entity;
     }
 }

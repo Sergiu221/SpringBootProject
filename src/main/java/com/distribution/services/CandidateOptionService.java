@@ -1,42 +1,17 @@
 package com.distribution.services;
 
-<<<<<<< Updated upstream
-import com.distribution.dtos.CandidateOptionDTO;
-=======
 import com.distribution.dtos.CandidateOptionDto;
 import com.distribution.entities.Candidate;
 import com.distribution.entities.CandidateOption;
 import com.distribution.entities.CandidateOptionId;
 import com.distribution.repositories.CandidateOptionRepository;
 import com.distribution.transformers.CandidateOptionTransformer;
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 import com.distribution.utils.AdmissionOption;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-public interface CandidateOptionService {
-    List<CandidateOptionDTO> getAllCandidatesOptions();
-
-    void add(CandidateOptionDTO candidateOptionDTO);
-
-    CandidateOptionDTO updateCandidateOption(Long cnp, CandidateOptionDTO candidateOptionDTO);
-=======
-@Service
-public class CandidateOptionService {
-
-  private CandidateOptionRepository candidateOptionRepository;
-
-  private CandidateOptionTransformer candidateOptionTransformer;
->>>>>>> Stashed changes
-
-=======
 @Service
 public class CandidateOptionService {
 
@@ -44,7 +19,6 @@ public class CandidateOptionService {
 
   private CandidateOptionTransformer candidateOptionTransformer;
 
->>>>>>> Stashed changes
   @Autowired
   public void setCandidateOptionRepository(CandidateOptionRepository candidateOptionRepository) {
     this.candidateOptionRepository = candidateOptionRepository;

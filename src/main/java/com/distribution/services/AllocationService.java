@@ -1,6 +1,6 @@
 package com.distribution.services;
 
-import com.distribution.dtos.AdmissionResultDTO;
+import com.distribution.dtos.AdmissionResultDto;
 import com.distribution.entities.AdmissionResult;
 import com.distribution.entities.Candidate;
 import com.distribution.entities.CandidateOption;
@@ -14,7 +14,6 @@ import com.distribution.utils.AdmissionOption;
 import com.distribution.utils.AdmissionType;
 import com.distribution.utils.ListAllocationType;
 import com.distribution.utils.StatusExam;
-import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,26 +28,10 @@ public class AllocationService implements AllocationRule {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AllocationService.class);
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    AdmissionResultDTO getCandidateResult(Long cnp);
-=======
-=======
->>>>>>> Stashed changes
-  private ModelMapper modelMapper;
   private CandidateRepository candidateRepository;
   private CandidateOptionRepository candidateOptionRepository;
   private AdmissionResultRepository admissionResultRepository;
   private GradeRepository gradeRepository;
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-
-  @Autowired
-  public void setModelMapper(ModelMapper modelMapper) {
-    this.modelMapper = modelMapper;
-  }
 
   @Autowired
   public void setCandidateRepository(CandidateRepository candidateRepository) {
@@ -186,7 +169,13 @@ public class AllocationService implements AllocationRule {
 
   public AdmissionResultDto getCandidateResult(Long cnp) {
     AdmissionResult admissionResult = admissionResultRepository.findById(cnp).get();
-    return modelMapper.map(admissionResult, AdmissionResultDto.class);
+    return new AdmissionResultDto(
+        admissionResult.getCnp(),
+        null,
+        admissionResult.getTestGrade(),
+        admissionResult.getFinalGrade(),
+        admissionResult.getListName()
+    );
   }
 
   public AllocationModel getAllocationDetails() {
