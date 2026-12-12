@@ -2,6 +2,13 @@ package com.distribution.transformers;
 
 import com.distribution.dtos.HallDTO;
 import com.distribution.entities.Hall;
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+=======
+>>>>>>> Stashed changes
+import org.modelmapper.ModelMapper;
+>>>>>>> Stashed changes
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
 

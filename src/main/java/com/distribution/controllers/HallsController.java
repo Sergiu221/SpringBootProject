@@ -2,9 +2,7 @@ package com.distribution.controllers;
 
 import java.util.List;
 
-import com.distribution.services.HallsServiceImpl;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.distribution.services.HallsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -22,11 +20,12 @@ import com.distribution.dtos.HallDTO;
 @CrossOrigin
 @RestController
 public class HallsController {
-    private static final Logger LOGGER = LoggerFactory.getLogger(HallsController.class);
 
-    @Autowired
-    private HallsServiceImpl hallsServiceImpl;
+  @Autowired
+  private HallsService hallsService;
 
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
     @GetMapping("/halls")
     public List<HallDTO> getAllHalls() {
         return hallsServiceImpl.getAllHalls();
@@ -46,10 +45,53 @@ public class HallsController {
     public HallDTO updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDTO hallDTO) {
         return hallsServiceImpl.updateHall(id, hallDTO);
     }
+=======
+  @GetMapping("/halls")
+  public List<HallDto> getAllHalls() {
+    return hallsService.getAllHalls();
+  }
 
-    @DeleteMapping("/halls/{id}")
-    public ResponseEntity<?> deleteHall(@PathVariable(value = "id") Integer id) {
-        hallsServiceImpl.deleteHall(id);
-        return ResponseEntity.ok().build();
-    }
+  @PostMapping("/halls")
+  public void createHall(@Validated @RequestBody HallDto hallDTO) {
+    hallsService.createHall(hallDTO);
+  }
+
+  @GetMapping("/halls/{id}")
+  public HallDto getHallById(@PathVariable(value = "id") Integer id) {
+    return hallsService.getHallById(id);
+  }
+
+  @PutMapping("/halls/{id}")
+  public HallDto updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDto hallDTO) {
+    return hallsService.updateHall(id, hallDTO);
+  }
+>>>>>>> Stashed changes
+
+=======
+  @GetMapping("/halls")
+  public List<HallDto> getAllHalls() {
+    return hallsService.getAllHalls();
+  }
+
+  @PostMapping("/halls")
+  public void createHall(@Validated @RequestBody HallDto hallDTO) {
+    hallsService.createHall(hallDTO);
+  }
+
+  @GetMapping("/halls/{id}")
+  public HallDto getHallById(@PathVariable(value = "id") Integer id) {
+    return hallsService.getHallById(id);
+  }
+
+  @PutMapping("/halls/{id}")
+  public HallDto updateHall(@PathVariable(value = "id") Integer id, @Validated @RequestBody HallDto hallDTO) {
+    return hallsService.updateHall(id, hallDTO);
+  }
+
+>>>>>>> Stashed changes
+  @DeleteMapping("/halls/{id}")
+  public ResponseEntity<?> deleteHall(@PathVariable(value = "id") Integer id) {
+    hallsService.deleteHall(id);
+    return ResponseEntity.ok().build();
+  }
 }
