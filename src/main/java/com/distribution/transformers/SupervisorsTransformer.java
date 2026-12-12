@@ -1,37 +1,30 @@
 package com.distribution.transformers;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
-import org.springframework.beans.factory.annotation.Autowired;
+import com.distribution.dtos.SupervisorDto;
+import com.distribution.entities.Supervisor;
 import org.springframework.stereotype.Component;
 
-import com.distribution.entities.Supervisor;
-import com.distribution.dtos.SupervisorDTO;
-import org.springframework.validation.annotation.Validated;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class SupervisorsTransformer {
 
-    public SupervisorDTO toDTO(Supervisor entity) {
-        SupervisorDTO supervisorDTO = new SupervisorDTO();
-        supervisorDTO.setId(entity.getId());
-        supervisorDTO.setFirstName(entity.getFirstName());
-        supervisorDTO.setLastName(entity.getLastName());
-        return supervisorDTO;
+    public SupervisorDto toDTO(Supervisor entity) {
+        return new SupervisorDto(entity.getId(), entity.getFirstName(), entity.getLastName());
     }
 
-    public List<SupervisorDTO> toDTO(List<Supervisor> entities) {
+    public List<SupervisorDto> toDTO(List<Supervisor> entities) {
         return entities.stream()
-                .map(entity -> toDTO(entity))
+                .map(this::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public Supervisor toEntity(@Validated SupervisorDTO supervisorDTO) {
+    public Supervisor toEntity(SupervisorDto supervisorDto) {
         Supervisor entity = new Supervisor();
-        entity.setId(supervisorDTO.getId());
-        entity.setFirstName(supervisorDTO.getFirstName());
-        entity.setLastName(supervisorDTO.getLastName());
+        entity.setId(supervisorDto.id());
+        entity.setFirstName(supervisorDto.firstName());
+        entity.setLastName(supervisorDto.lastName());
         return entity;
     }
 }

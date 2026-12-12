@@ -1,6 +1,6 @@
 package com.distribution.transformers;
 
-import com.distribution.dtos.CandidateOptionDTO;
+import com.distribution.dtos.CandidateOptionDto;
 import com.distribution.entities.CandidateOption;
 import org.springframework.stereotype.Component;
 
@@ -10,18 +10,20 @@ import java.util.stream.Collectors;
 @Component
 public class CandidateOptionTransformer {
 
-    public List<CandidateOptionDTO> toDTO(List<CandidateOption> entities) {
+    public List<CandidateOptionDto> toDTO(List<CandidateOption> entities) {
         return entities.stream()
-                .map(entity -> toDTO(entity))
+                .map(this::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public CandidateOptionDTO toDTO(CandidateOption entity) {
-        CandidateOptionDTO candidateOptionDTO = new CandidateOptionDTO();
-        candidateOptionDTO.setId(entity.getCandidateOptionId().getCnp() + entity.getCandidateOptionId().getAdmissionOption().toString());
-        candidateOptionDTO.setCnp(entity.getCandidateOptionId().getCnp());
-        candidateOptionDTO.setAdmissionOption(entity.getCandidateOptionId().getAdmissionOption());
-        candidateOptionDTO.setPriority(entity.getPriority());
-        return candidateOptionDTO;
+    public CandidateOptionDto toDTO(CandidateOption entity) {
+        String id = entity.getCandidateOptionId().getCnp()
+                + entity.getCandidateOptionId().getAdmissionOption().toString();
+        return new CandidateOptionDto(
+                id,
+                entity.getCandidateOptionId().getCnp(),
+                entity.getCandidateOptionId().getAdmissionOption(),
+                entity.getPriority()
+        );
     }
 }

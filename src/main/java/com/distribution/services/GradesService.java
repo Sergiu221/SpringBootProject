@@ -1,47 +1,5 @@
 package com.distribution.services;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-import com.distribution.dtos.GradesDTO;
-
-import java.util.List;
-
-public interface GradesService {
-    List<GradesDTO> getAllGrades();
-
-    void add(GradesDTO gradesDTO);
-
-    GradesDTO updateGrades(Long cnp, GradesDTO gradesDTO);
-=======
-import com.distribution.dtos.GradesDto;
-import com.distribution.entities.AdmissionResult;
-import com.distribution.entities.Candidate;
-import com.distribution.entities.Grades;
-import com.distribution.repositories.AdmissionResultRepository;
-import com.distribution.repositories.CandidateRepository;
-import com.distribution.repositories.GradeRepository;
-import com.distribution.transformers.GradesTransformer;
-import com.distribution.utils.GradeUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
-
-@Service
-public class GradesService {
-
-  private AdmissionResultRepository admissionResultRepository;
-  private CandidateRepository candidateRepository;
-  private GradeRepository gradeRepository;
-  private GradesTransformer transformer;
-
-  @Autowired
-  public void setAdmissionResultRepository(AdmissionResultRepository admissionResultRepository) {
-    this.admissionResultRepository = admissionResultRepository;
-  }
->>>>>>> Stashed changes
-
-=======
 import com.distribution.dtos.GradesDto;
 import com.distribution.entities.AdmissionResult;
 import com.distribution.entities.Candidate;
@@ -69,7 +27,6 @@ public class GradesService {
     this.admissionResultRepository = admissionResultRepository;
   }
 
->>>>>>> Stashed changes
   @Autowired
   public void setGradeRepository(GradeRepository gradeRepository) {
     this.gradeRepository = gradeRepository;

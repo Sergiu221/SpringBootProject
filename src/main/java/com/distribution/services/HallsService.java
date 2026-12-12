@@ -1,6 +1,6 @@
 package com.distribution.services;
 
-import com.distribution.dtos.HallDTO;
+import com.distribution.dtos.HallDto;
 import com.distribution.entities.Hall;
 import com.distribution.exceptions.ResourceNotConsistentData;
 import com.distribution.exceptions.ResourceNotFoundException;
@@ -15,41 +15,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-public interface HallsService {
-    List<HallDTO> getAllHalls();
-
-    void createHall(HallDTO hallDTO);
-
-    HallDTO getHallById(Integer id);
-
-    HallDTO updateHall(Integer id, HallDTO hallDTO);
-=======
-@Service
-public class HallsService {
-
-  @Autowired
-  private HallRepository hallRepository;
-
-  @Autowired
-  private HallsTransformer hallsTransformer;
-
-  public List<HallDto> getAllHalls() {
-    return hallsTransformer.toDTO(hallRepository.findAll());
-  }
->>>>>>> Stashed changes
-
-  public void createHall(HallDto hallDTO) {
-    hallRepository.save(hallsTransformer.toEntity(hallDTO));
-  }
-
-  public HallDto getHallById(Integer id) {
-    return hallsTransformer.toDTO(hallRepository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("Hall", "id", id)));
-  }
-
-=======
 @Service
 public class HallsService {
 
@@ -72,7 +37,6 @@ public class HallsService {
         .orElseThrow(() -> new ResourceNotFoundException("Hall", "id", id)));
   }
 
->>>>>>> Stashed changes
   public HallDto updateHall(Integer id, HallDto hallDTO) {
 
     if (id != hallDTO.id()) {

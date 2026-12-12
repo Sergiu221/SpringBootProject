@@ -1,7 +1,7 @@
 package com.distribution.controllers;
 
-import com.distribution.dtos.ReportCandidatesDTO;
-import com.distribution.dtos.ReportHallsDTO;
+import com.distribution.dtos.ReportCandidatesDto;
+import com.distribution.dtos.ReportHallsDto;
 import com.distribution.services.ReportService;
 import com.distribution.utils.ListAllocationType;
 import org.slf4j.Logger;
@@ -93,7 +93,7 @@ public class ReportsController {
     }
 
     @PostMapping("reports/candidates")
-    public ResponseEntity<Resource> getReportsWithCandidates(@Validated @RequestBody ReportCandidatesDTO reportCandidatesDTO) throws FileNotFoundException {
+    public ResponseEntity<Resource> getReportsWithCandidates(@Validated @RequestBody ReportCandidatesDto reportCandidatesDTO) throws FileNotFoundException {
 
         LOGGER.info("Start generate report for candidates!");
         File file = reportService.generateReportCandidates(reportCandidatesDTO);
@@ -107,7 +107,7 @@ public class ReportsController {
     }
 
     @PostMapping("reports/halls")
-    public ResponseEntity<Resource> getReportsWithHalls(@Validated @RequestBody ReportHallsDTO hallsDTO) throws FileNotFoundException {
+    public ResponseEntity<Resource> getReportsWithHalls(@Validated @RequestBody ReportHallsDto hallsDTO) throws FileNotFoundException {
 
         LOGGER.info("Start generate report for candidates!");
         File file = reportService.generateReportHalls(hallsDTO);
